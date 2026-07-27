@@ -42,7 +42,7 @@ Mindset: Discipline > Motivation
 | ---------------- | -------------------------- | -------------- |
 | 🤖 AI Chatbot    | Intelligent chatbot system | Python         |
 | 📊 Data Analysis | Real-world insights        | Python, Pandas |
-| 💻 DSA Vault     | Problem solving collection | C++            |
+| 💻 DSA Vault     | Problem solving collection | Java           |
 | 🌐 Portfolio     | Personal website           | HTML, CSS, JS  |
 
 ---
