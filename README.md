@@ -21,7 +21,7 @@
 Name: Harish
 Role: CSE-AIML Student
 College: CBIT
-Focus: DSA + AI/ML + Full Stack
+Focus: DSA + AI/ML + SDE
 Goal: Crack Top Product Companies 🚀
 Mindset: Discipline > Motivation
 ```
@@ -121,7 +121,7 @@ Mindset: Discipline > Motivation
 
 ---
 
-## ⚡ Fun Fact
+## ⚡
 
 ```diff
 + I don't stop when I'm tired.
