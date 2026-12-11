@@ -2,11 +2,11 @@ name: Generate Snake
 
 on:
   schedule:
-    - cron: "0 */12 * * *"   # every 12 hours
-  workflow_dispatch:          # lets you run it manually
+    - cron: "0 */12 * * *"   # auto-refresh every 12 hours
+  workflow_dispatch:          # enables the manual "Run workflow" button
   push:
     branches:
-      - main                  # change to master if that is your default branch
+      - main                  # change to master if your default branch is master
 
 permissions:
   contents: write
@@ -22,7 +22,7 @@ jobs:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
             dist/github-snake.svg
-            dist/github-snake-dark.svg?palette=github-dark
+            dist/github-snake-dark.svg?palette=github-dark&color_snake=00f7ff
 
       - name: Push SVGs to the output branch
         uses: crazy-max/ghaction-github-pages@v3.1.0
