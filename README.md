@@ -1,17 +1,5 @@
-<!-- ============== ANIMATED 3D HEADER (header.svg must be in the repo root) ============== -->
 <p align="center">
   <img src="header.svg" alt="Deemu Harish - AIML Engineer" width="100%" />
-</p>
-
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=22&pause=900&color=00F7FF&center=true&vCenter=true&width=720&height=45&lines=Hey+%F0%9F%91%8B+I'm+Harish;;Building+Machine+Learning+projects+%F0%9F%A4%96;Mastering+AI%2FML+%2B+DSA+%F0%9F%9A%80;Targeting+top+product+companies+%F0%9F%8E%AF" alt="typing" />
-</p>
-
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=deemu-123&label=Profile+Views&color=00c6ff&style=for-the-badge" />
-  <img src="https://img.shields.io/github/followers/deemu-123?style=for-the-badge&logo=github&color=0072ff&labelColor=0f2027" />
-  <img src="https://img.shields.io/github/stars/deemu-123?style=for-the-badge&logo=github&color=0072ff&labelColor=0f2027" />
-  <img src="https://img.shields.io/badge/LeetCode-560%2B%20Solved-FFA116?style=for-the-badge&logo=leetcode&logoColor=black&labelColor=0f2027" />
 </p>
 
 <p align="center">
@@ -23,7 +11,11 @@
   -->
 </p>
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=6,11,20&height=3&section=header" width="100%" />
+<p align="center">
+  <img src="terminal.svg" alt="Terminal intro" width="100%" />
+</p>
+
+<img src="divider.svg" width="100%" height="6" />
 
 ## 🧠 About Me
 
@@ -35,8 +27,7 @@
 name:       Deemu Harish
 role:       AIML Engineer in the making
 education:  B.E. CSE (AI & ML), 3rd Year | CBIT
-focus:      [ Ai & Machine Learning, DSA, SDE]
-leetcode:   560+ problems solved
+focus:      [Deep Learning, DSA, SDE]
 interned:   Thiranex
 now:        Mastering AI/ML + DSA
 goal:       SDE / ML Engineer at a top product company
@@ -55,7 +46,7 @@ mindset:    Discipline > Motivation
 </tr>
 </table>
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=6,11,20&height=3&section=header" width="100%" />
+<img src="divider.svg" width="100%" height="6" />
 
 ## ⚡ Tech Arsenal
 
@@ -82,7 +73,24 @@ mindset:    Discipline > Motivation
   </tr>
 </table>
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=6,11,20&height=3&section=header" width="100%" />
+<img src="divider.svg" width="100%" height="6" />
+
+## 🗺️ My Journey
+
+```mermaid
+flowchart LR
+    A["💻 Foundations<br/>C • C++ • Python • DBMS"] --> B["🧩 DSA<br/>LeetCode grind"]
+    B --> C["🌿 Deep Learning<br/>Plant Disease Detection"]
+    C --> D["🏢 Experience<br/>Thiranex Internship"]
+    D --> E["🚀 Next<br/>Top product company"]
+    style A fill:#0f2027,stroke:#00f7ff,color:#fff
+    style B fill:#0f2027,stroke:#00f7ff,color:#fff
+    style C fill:#0f2027,stroke:#ff2bd6,color:#fff
+    style D fill:#0f2027,stroke:#ff2bd6,color:#fff
+    style E fill:#0f2027,stroke:#39d353,color:#fff
+```
+
+<img src="divider.svg" width="100%" height="6" />
 
 ## 🚀 Featured Project
 
@@ -92,10 +100,10 @@ mindset:    Discipline > Motivation
 
 ```mermaid
 flowchart LR
-    A[🍃 Leaf Image] --> B[🧹 Preprocessing<br/>+ Augmentation]
-    B --> C[🧠 CNN<br/>Feature Extraction]
-    C --> D[🔁 LSTM<br/>Sequence Modeling]
-    D --> E[🏷️ Disease<br/>Prediction]
+    A["🍃 Leaf Image"] --> B["🧹 Preprocessing<br/>+ Augmentation"]
+    B --> C["🧠 CNN<br/>Feature Extraction"]
+    C --> D["🔁 LSTM<br/>Sequence Modeling"]
+    D --> E["🏷️ Disease<br/>Prediction"]
     style A fill:#0f2027,stroke:#00f7ff,color:#fff
     style B fill:#0f2027,stroke:#00f7ff,color:#fff
     style C fill:#0f2027,stroke:#ff2bd6,color:#fff
@@ -110,7 +118,7 @@ flowchart LR
 | **Stack** | Python, CNN, LSTM, Deep Learning (PyTorch / TensorFlow / Keras) |
 | **Repo** | [View on GitHub](https://github.com/deemu-123) |
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=6,11,20&height=3&section=header" width="100%" />
+<img src="divider.svg" width="100%" height="6" />
 
 ## 🏅 Certifications & Experience
 
@@ -122,7 +130,7 @@ flowchart LR
   <img src="https://img.shields.io/badge/Datacom-Certified-0057B8?style=for-the-badge" />
 </p>
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=6,11,20&height=3&section=header" width="100%" />
+<img src="divider.svg" width="100%" height="6" />
 
 ## 🧊 3D Contribution Graph
 
@@ -140,37 +148,11 @@ flowchart LR
   </picture>
 </p>
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=6,11,20&height=3&section=header" width="100%" />
-
-## 📊 GitHub Stats
-
-<p align="center">
-  <img height="175" src="https://github-readme-stats.vercel.app/api?username=deemu-123&show_icons=true&theme=tokyonight&hide_border=true&include_all_commits=true&border_radius=12" />
-  <img height="175" src="https://github-readme-stats.vercel.app/api/top-langs/?username=deemu-123&layout=compact&theme=tokyonight&hide_border=true&border_radius=12" />
-</p>
-
-<p align="center">
-  <img height="175" src="https://streak-stats.demolab.com?user=deemu-123&theme=tokyonight&hide_border=true&border_radius=12" />
-</p>
-
-## 🏆 Trophies
-
-<p align="center">
-  <img src="https://github-profile-trophy.vercel.app/?username=deemu-123&theme=radical&no-frame=true&no-bg=true&margin-w=10&column=7" />
-</p>
-
-## 📈 Activity Graph
-
-<p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=deemu-123&theme=react-dark&hide_border=true&area=true&radius=12" width="100%" />
-</p>
-
-<img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=6,11,20&height=3&section=header" width="100%" />
+<img src="divider.svg" width="100%" height="6" />
 
 ## 🎯 Current Mission
 
 - 🔥 Mastering **AI/ML** and **DSA**
-- 🧠 Pushing past 560+ LeetCode problems with consistent daily practice
 - 🤖 Building and shipping deep learning projects
 - 💼 Targeting top product-company roles
 
@@ -187,6 +169,4 @@ flowchart LR
   <a href="mailto:harishdeemu@gmail.com"><img src="https://img.shields.io/badge/Open%20to-Internships%20%26%20Collabs-00c6ff?style=for-the-badge" /></a>
 </p>
 
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=12,20,24,30&height=130&section=footer" width="100%" />
-</p>
+<img src="divider.svg" width="100%" height="6" />
