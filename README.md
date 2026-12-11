@@ -4,7 +4,7 @@
 </p>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=22&pause=900&color=00F7FF&center=true&vCenter=true&width=720&height=45&lines=Hey+%F0%9F%91%8B+I'm+Harish;560%2B+LeetCode+problems+solved+%F0%9F%94%A5;Building+Deep+Learning+projects+%F0%9F%A4%96;Mastering+AI%2FML+%2B+DSA+%F0%9F%9A%80;Targeting+top+product+companies+%F0%9F%8E%AF" alt="typing" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=22&pause=900&color=00F7FF&center=true&vCenter=true&width=720&height=45&lines=Hey+%F0%9F%91%8B+I'm+Harish;;Building+Deep+Learning+projects+%F0%9F%A4%96;Mastering+AI%2FML+%2B+DSA+%F0%9F%9A%80;Targeting+top+product+companies+%F0%9F%8E%AF" alt="typing" />
 </p>
 
 <p align="center">
