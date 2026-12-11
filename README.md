@@ -35,7 +35,7 @@
 name:       Deemu Harish
 role:       AIML Engineer in the making
 education:  B.E. CSE (AI & ML), 3rd Year | CBIT
-focus:      [Deep Learning, DSA, SDE]
+focus:      [ Ai & Machine Learning, DSA, SDE]
 leetcode:   560+ problems solved
 interned:   Thiranex
 now:        Mastering AI/ML + DSA
