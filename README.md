@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/deemu-123"><img src="https://img.shields.io/badge/GitHub-deemu--123-181717?style=for-the-badge&logo=github" /></a>
-  <a href="https://leetcode.com/u/HK5977/"><img src="https://img.shields.io/badge/LeetCode-HK5977-FFA116?style=for-the-badge&logo=leetcode&logoColor=black" /></a>
+  
   <a href="mailto:harishdeemu@gmail.com"><img src="https://img.shields.io/badge/Gmail-harishdeemu%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white" /></a>
   <!-- ADD LINKEDIN: remove these comment markers and put your URL
   <a href="https://www.linkedin.com/in/YOUR-LINKEDIN/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin" /></a>
