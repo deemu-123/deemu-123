@@ -38,5 +38,3 @@ Responsive personal portfolio source code and project notes.
 
 - [LinkedIn](https://www.linkedin.com/in/harish-deemu-396254332/)
 - [Email](mailto:harishdeemu@gmail.com)
-
-This profile intentionally contains only public project links and no private-repository activity, contribution totals, or activity widgets.
