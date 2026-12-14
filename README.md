@@ -26,7 +26,7 @@ I’m **Deemu Harish Kumar**, a Computer Science and Engineering (AI & ML) stude
   <img src="profile-3d-contrib/profile-night-rainbow.svg" alt="Three-dimensional chart of public commits over the last 35 days" width="100%" />
 </p>
 
-This visual is generated from GitHub’s **public commit search only**. Private repository activity and private contribution totals are not requested or included.
+This visual is generated from unauthenticated GitHub APIs and includes commits on public repository default branches only. Private repository activity and private contribution totals are not requested or included.
 
 ## Public Projects and Latest Pushes
 

@@ -6,7 +6,6 @@ from __future__ import annotations
 import argparse
 import json
 import math
-import time
 from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -17,7 +16,6 @@ from urllib.request import Request, urlopen
 USERNAME = "deemu-123"
 PROFILE_REPOSITORY = USERNAME.casefold()
 REPOSITORIES_API = f"https://api.github.com/users/{USERNAME}/repos?type=owner&sort=updated&per_page=100"
-SEARCH_API = "https://api.github.com/search/commits"
 START_MARKER = "<!-- PUBLIC_REPOSITORIES_START -->"
 END_MARKER = "<!-- PUBLIC_REPOSITORIES_END -->"
 ACTIVITY_SVG = Path("profile-3d-contrib/profile-night-rainbow.svg")
@@ -67,54 +65,58 @@ def list_public_repositories() -> list[dict[str, object]]:
     )
 
 
-def fetch_complete_search_page(query: str, page: int) -> dict[str, object]:
-    url = f"{SEARCH_API}?{urlencode({'q': query, 'sort': 'author-date', 'order': 'desc', 'per_page': 100, 'page': page})}"
-    for delay in (0, 2, 6):
-        if delay:
-            time.sleep(delay)
-        data = fetch_json(url)
-        if not isinstance(data, dict) or not isinstance(data.get("items"), list):
-            raise RuntimeError("GitHub returned an unexpected public commit-search response")
-        if data.get("incomplete_results") is not True:
-            return data
-    raise RuntimeError("GitHub repeatedly returned incomplete public commit-search results")
-
-
-def public_commit_counts(start: date, end: date) -> Counter[date]:
-    # Deliberately unauthenticated so private-repository commits are never returned.
-    query = f"author:{USERNAME} author-date:>={start.isoformat()} -repo:{USERNAME}/{PROFILE_REPOSITORY}"
-    first = fetch_complete_search_page(query, 1)
-    total = first.get("total_count")
-    if not isinstance(total, int) or total > 1000:
-        raise RuntimeError("Public commit-search results exceed GitHub's pagination limit")
-    pages = [first]
-    for page in range(2, (total + 99) // 100 + 1):
-        time.sleep(6)
-        pages.append(fetch_complete_search_page(query, page))
-
+def public_commit_counts(
+    start: date,
+    end: date,
+    repositories: list[dict[str, object]],
+) -> Counter[date]:
+    # Query only repositories already confirmed public by the unauthenticated API.
+    since = f"{start.isoformat()}T00:00:00Z"
+    until = f"{(end + timedelta(days=1)).isoformat()}T00:00:00Z"
     counts: Counter[date] = Counter()
-    for page in pages:
-        for item in page["items"]:
-            if not isinstance(item, dict):
-                continue
-            repository, commit = item.get("repository"), item.get("commit")
-            if not isinstance(repository, dict) or not isinstance(commit, dict):
-                continue
-            full_name = repository.get("full_name")
-            author = commit.get("author")
-            if (
-                not isinstance(full_name, str)
-                or full_name.casefold() == f"{USERNAME}/{PROFILE_REPOSITORY}".casefold()
-                or not isinstance(author, dict)
-                or not isinstance(author.get("date"), str)
-            ):
-                continue
-            try:
-                committed_on = datetime.fromisoformat(author["date"].replace("Z", "+00:00")).astimezone(timezone.utc).date()
-            except ValueError as error:
-                raise RuntimeError("GitHub returned an invalid public commit timestamp") from error
-            if start <= committed_on <= end:
-                counts[committed_on] += 1
+    seen_commits: set[str] = set()
+    for repository in repositories:
+        name = repository.get("name")
+        if not isinstance(name, str):
+            raise RuntimeError("GitHub returned a public repository without a name")
+        page = 1
+        while True:
+            query = urlencode({
+                "author": USERNAME,
+                "since": since,
+                "until": until,
+                "per_page": 100,
+                "page": page,
+            })
+            data = fetch_json(f"https://api.github.com/repos/{USERNAME}/{name}/commits?{query}")
+            if not isinstance(data, list):
+                raise RuntimeError("GitHub returned an unexpected public commit-list response")
+            for item in data:
+                if not isinstance(item, dict):
+                    continue
+                author_user, commit = item.get("author"), item.get("commit")
+                if (
+                    not isinstance(author_user, dict)
+                    or not isinstance(author_user.get("login"), str)
+                    or author_user["login"].casefold() != USERNAME.casefold()
+                    or not isinstance(commit, dict)
+                ):
+                    continue
+                sha, author = item.get("sha"), commit.get("author")
+                if not isinstance(sha, str) or sha in seen_commits:
+                    continue
+                seen_commits.add(sha)
+                if not isinstance(author, dict) or not isinstance(author.get("date"), str):
+                    raise RuntimeError("GitHub returned a public commit without an author timestamp")
+                try:
+                    committed_on = datetime.fromisoformat(author["date"].replace("Z", "+00:00")).astimezone(timezone.utc).date()
+                except ValueError as error:
+                    raise RuntimeError("GitHub returned an invalid public commit timestamp") from error
+                if start <= committed_on <= end:
+                    counts[committed_on] += 1
+            if len(data) < 100:
+                break
+            page += 1
     return counts
 
 
@@ -188,8 +190,8 @@ def activity_svg(counts: Counter[date], today: date) -> str:
         )
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 360" role="img" aria-labelledby="title desc">
-  <title id="title">Public commits over the last {ACTIVITY_DAYS} days</title>
-  <desc id="desc">An isometric chart showing {total} public commits across {active} active days through {today.isoformat()} UTC.</desc>
+  <title id="title">Public default-branch commits over the last {ACTIVITY_DAYS} days</title>
+  <desc id="desc">An isometric chart showing {total} public default-branch commits across {active} active days through {today.isoformat()} UTC.</desc>
   <defs>
     <linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#081426"/><stop offset=".58" stop-color="#191637"/><stop offset="1" stop-color="#30153e"/></linearGradient>
     <radialGradient id="aura"><stop offset="0" stop-color="#35e5d3" stop-opacity=".2"/><stop offset="1" stop-color="#35e5d3" stop-opacity="0"/></radialGradient>
@@ -202,7 +204,7 @@ def activity_svg(counts: Counter[date], today: date) -> str:
   <g stroke="#6b79a5" stroke-opacity=".22" fill="none"><path d="m112 275 142-62m150 62 142-62m150 62 142-62m150 62 142-62"/><path d="m245 250 763 0m-802 18 763 0m-726-36 763 0"/></g>
   <text x="54" y="57" fill="#71f0e3" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="4">PUBLIC ACTIVITY · LAST {ACTIVITY_DAYS} DAYS</text>
   <text x="54" y="99" fill="#f4f3ff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="28" font-weight="800">A little progress, every day.</text>
-  <text x="54" y="127" fill="#acb9d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14">Public commits only · as of {today.isoformat()} UTC</text>
+  <text x="54" y="127" fill="#acb9d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14">Public default-branch commits only · as of {today.isoformat()} UTC</text>
   <text x="1045" y="70" text-anchor="end" fill="#ff8ecb" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="35" font-weight="800" filter="url(#glow)">{total}</text>
   <text x="1045" y="93" text-anchor="end" fill="#c6cce3" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" letter-spacing="2">PUBLIC COMMITS</text>
   <g>{''.join(bars)}</g>
@@ -221,7 +223,7 @@ def main() -> None:
     today = datetime.now(timezone.utc).date()
     start = today - timedelta(days=ACTIVITY_DAYS - 1)
     repositories = list_public_repositories()
-    counts = public_commit_counts(start, today)
+    counts = public_commit_counts(start, today, repositories)
     readme_changed = update_readme(args.readme, repositories)
     ACTIVITY_SVG.parent.mkdir(parents=True, exist_ok=True)
     visual = activity_svg(counts, today)
