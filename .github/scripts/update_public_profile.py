@@ -42,7 +42,6 @@ def is_public_owned_repository(repository: dict[str, object]) -> bool:
     name = repository.get("name")
     return (
         repository.get("private") is False
-        and repository.get("fork") is False
         and owner.get("login", "").casefold() == USERNAME.casefold()
         and isinstance(name, str)
         and name.casefold() != PROFILE_REPOSITORY
