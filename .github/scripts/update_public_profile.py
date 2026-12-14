@@ -37,13 +37,15 @@ def fetch_page(page: int) -> list[dict[str, object]]:
 
 def is_public_owned_repository(repository: dict[str, object]) -> bool:
     owner = repository.get("owner")
-    if not isinstance(owner, dict):
-        return False
     name = repository.get("name")
+    if not isinstance(owner, dict) or not isinstance(name, str):
+        return False
+    owner_login = owner.get("login")
+    if not isinstance(owner_login, str):
+        return False
     return (
         repository.get("private") is False
-        and owner.get("login", "").casefold() == USERNAME.casefold()
-        and isinstance(name, str)
+        and owner_login.casefold() == USERNAME.casefold()
         and name.casefold() != PROFILE_REPOSITORY
     )
 
