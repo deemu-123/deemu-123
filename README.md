@@ -33,7 +33,20 @@ This visual is generated from unauthenticated GitHub APIs and includes commits o
 This live index refreshes hourly. Only repositories currently visible to the public are listed, so a repository appears after it becomes public and is removed after it becomes private.
 
 <!-- PUBLIC_REPOSITORIES_START -->
-_The public repository index will be populated by the next sync._
+| Public repository | Primary language | Latest push (UTC) |
+| :-- | :-- | :-- |
+| [CERTIFICATION-COURSES](https://github.com/deemu-123/CERTIFICATION-COURSES) | — | 2026-12-14 |
+| [AWS-](https://github.com/deemu-123/AWS-) | — | 2026-12-14 |
+| [students-db](https://github.com/deemu-123/students-db) | — | 2026-12-14 |
+| [FULL-STACK-DEV-](https://github.com/deemu-123/FULL-STACK-DEV-) | JavaScript | 2026-12-14 |
+| [PRINCIPLES-OF-AI-LAB](https://github.com/deemu-123/PRINCIPLES-OF-AI-LAB) | — | 2026-12-14 |
+| [PROJECT-WEATHER-FORECAST](https://github.com/deemu-123/PROJECT-WEATHER-FORECAST) | — | 2026-12-14 |
+| [PORTFOLIO](https://github.com/deemu-123/PORTFOLIO) | HTML | 2026-12-14 |
+| [DEEP-LEARNING-PROJECT](https://github.com/deemu-123/DEEP-LEARNING-PROJECT) | Jupyter Notebook | 2026-12-14 |
+| [todo-app](https://github.com/deemu-123/todo-app) | — | 2026-12-14 |
+| [THIRANEX-INTERNSHIP](https://github.com/deemu-123/THIRANEX-INTERNSHIP) | — | 2026-12-14 |
+| [HTML](https://github.com/deemu-123/HTML) | HTML | 2026-12-14 |
+| [DEEP-LEARNING](https://github.com/deemu-123/DEEP-LEARNING) | — | 2026-12-14 |
 <!-- PUBLIC_REPOSITORIES_END -->
 
 ## Interview and Career Focus
