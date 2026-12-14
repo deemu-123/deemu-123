@@ -13,7 +13,20 @@ I am pursuing a B.E. in Computer Science and Engineering (AI & ML) at Chaitanya 
 This index refreshes hourly from GitHub's public repository listing. It includes repositories that are public at sync time and their latest push dates.
 
 <!-- PUBLIC_REPOSITORIES_START -->
-_The public repository index will be populated by the next scheduled sync._
+| Public repository | Primary language | Latest push (UTC) |
+| :-- | :-- | :-- |
+| [CERTIFICATION-COURSES](https://github.com/deemu-123/CERTIFICATION-COURSES) | — | 2026-12-14 |
+| [AWS-](https://github.com/deemu-123/AWS-) | — | 2026-12-14 |
+| [students-db](https://github.com/deemu-123/students-db) | — | 2026-12-14 |
+| [FULL-STACK-DEV-](https://github.com/deemu-123/FULL-STACK-DEV-) | JavaScript | 2026-12-14 |
+| [PRINCIPLES-OF-AI-LAB](https://github.com/deemu-123/PRINCIPLES-OF-AI-LAB) | — | 2026-12-14 |
+| [PROJECT-WEATHER-FORECAST](https://github.com/deemu-123/PROJECT-WEATHER-FORECAST) | — | 2026-12-14 |
+| [PORTFOLIO](https://github.com/deemu-123/PORTFOLIO) | HTML | 2026-12-14 |
+| [DEEP-LEARNING-PROJECT](https://github.com/deemu-123/DEEP-LEARNING-PROJECT) | Jupyter Notebook | 2026-12-14 |
+| [todo-app](https://github.com/deemu-123/todo-app) | — | 2026-12-14 |
+| [THIRANEX-INTERNSHIP](https://github.com/deemu-123/THIRANEX-INTERNSHIP) | — | 2026-12-14 |
+| [HTML](https://github.com/deemu-123/HTML) | HTML | 2026-12-14 |
+| [DEEP-LEARNING](https://github.com/deemu-123/DEEP-LEARNING) | — | 2026-12-14 |
 <!-- PUBLIC_REPOSITORIES_END -->
 
 ## Interview and Career Focus
