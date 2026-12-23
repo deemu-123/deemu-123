@@ -40,7 +40,7 @@ I’m **Deemu Harish Kumar**, a CSE (AI & ML) student at **Chaitanya Bharathi In
 <!-- PUBLIC_REPOSITORIES_START -->
 | Public repository | Primary language | Latest push (UTC) |
 | :-- | :-- | :-- |
-| [LEETCODE-SOLUTIONS](https://github.com/deemu-123/LEETCODE-SOLUTIONS) | Java | 2026-12-22 |
+| [LEETCODE-SOLUTIONS](https://github.com/deemu-123/LEETCODE-SOLUTIONS) | Java | 2026-12-23 |
 | [CERTIFICATION-COURSES](https://github.com/deemu-123/CERTIFICATION-COURSES) | — | 2026-12-14 |
 | [AWS-](https://github.com/deemu-123/AWS-) | — | 2026-12-14 |
 | [students-db](https://github.com/deemu-123/students-db) | — | 2026-12-14 |
